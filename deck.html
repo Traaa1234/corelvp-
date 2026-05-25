@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CoreLVP — Contractor Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #F4F0E8;
+    --bone-2: #EAE3D6;
+    --paper: #FBF9F4;
+    --ink: #1C1A18;
+    --ink-2: #3A3631;
+    --ink-3: #6E6760;
+    --accent: #8C7355;
+    --sage: #6E7A65;
+    --hairline: rgba(28,26,24,0.12);
+    --rule: rgba(28,26,24,0.2);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #111; }
+
+  deck-stage {
+    --slide-width: 1920px;
+    --slide-height: 1080px;
+    background: #111;
+  }
+
+  /* Wood-plank synthetic background — looks like grey LVP */
+  .wood-grey {
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.05) 0,
+        rgba(0,0,0,0.05) 1px,
+        transparent 1px,
+        transparent 4px),
+      repeating-linear-gradient(90deg,
+        #95918a 0,
+        #8a867f 18px,
+        #9c988f 36px,
+        #87837c 54px),
+      linear-gradient(180deg, #9c988f, #807c75);
+  }
+  .wood-warm {
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.06) 0,
+        rgba(0,0,0,0.06) 1px,
+        transparent 1px,
+        transparent 4px),
+      repeating-linear-gradient(90deg,
+        #b89167 0,
+        #a37e57 18px,
+        #c19a70 36px,
+        #97744d 54px),
+      linear-gradient(180deg, #b89167, #8d6c47);
+  }
+  .wood-dark {
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.1) 0,
+        rgba(0,0,0,0.1) 1px,
+        transparent 1px,
+        transparent 4px),
+      repeating-linear-gradient(90deg,
+        #4a423a 0,
+        #3a342d 18px,
+        #524a40 36px,
+        #2f2a25 54px),
+      linear-gradient(180deg, #4a423a, #2c2722);
+  }
+
+  /* Slides — every <section> direct child of <deck-stage> */
+  deck-stage > section {
+    width: 1920px;
+    height: 1080px;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    line-height: 1.5;
+    position: relative;
+    overflow: hidden;
+    padding: 96px 120px;
+  }
+  deck-stage > section.dark {
+    background: var(--ink);
+    color: var(--bone);
+  }
+  deck-stage > section.paper { background: var(--paper); }
+
+  .serif { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .dark .eyebrow { color: rgba(244,240,232,0.6); }
+
+  /* Common chrome — top mono strip + bottom credit */
+  .slide-chrome-top, .slide-chrome-bot {
+    position: absolute;
+    left: 120px; right: 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .slide-chrome-top { top: 48px; }
+  .slide-chrome-bot { bottom: 48px; }
+  .dark .slide-chrome-top, .dark .slide-chrome-bot { color: rgba(244,240,232,0.55); }
+
+  .ph {
+    position: relative;
+    overflow: hidden;
+    background: var(--bone-2);
+    color: var(--ink-3);
+  }
+  .ph::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 80px, var(--hairline) 80px 81px),
+      linear-gradient(180deg, var(--bone-2), var(--paper));
+    opacity: 0.6;
+  }
+  .ph-label {
+    position: absolute;
+    bottom: 14px; left: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 6px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .rule { height: 1px; background: var(--hairline); width: 100%; }
+
+  /* TITLE slide */
+  .title-bg-photo {
+    position: absolute; inset: 0;
+  }
+  .title-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,18,16,0.4) 0%, rgba(20,18,16,0.85) 100%);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    height: 64px; padding: 0 32px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500; font-size: 18px;
+    border: 1px solid var(--ink);
+    background: var(--ink); color: var(--bone);
+    text-decoration: none;
+  }
+  .btn.ghost {
+    background: transparent; color: var(--ink); border-color: var(--rule);
+  }
+  .dark .btn.ghost {
+    color: var(--bone); border-color: rgba(244,240,232,0.3);
+  }
+
+  /* spec table */
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    padding: 22px 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 22px;
+    align-items: center;
+  }
+  .spec-row.head {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--ink-3); border-top: none; padding-bottom: 16px;
+  }
+  .spec-row.highlight {
+    background: var(--bone-2);
+    margin: 0 -16px;
+    padding: 22px 16px;
+    border-radius: 4px;
+    border-top-color: transparent;
+  }
+
+  /* Wordmark */
+  .wordmark {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    font-family: 'Fraunces', serif; font-weight: 500;
+    letter-spacing: -0.01em; line-height: 1;
+  }
+  .wordmark .lvp {
+    font-weight: 400; font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<script type="application/json" id="speaker-notes">
+[]
+</script>
+
+<deck-stage>
+
+  <!-- ───────────── SLIDE 1 — TITLE ───────────── -->
+  <section data-screen-label="01 Title" class="dark" style="padding: 0;">
+    <div class="title-bg-photo wood-grey"></div>
+    <div class="title-overlay"></div>
+    <div style="position: relative; width: 100%; height: 100%; padding: 96px 120px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="wordmark" style="font-size: 38px; color: var(--bone);">
+          <span style="position: relative;">
+            Core
+            <span style="position: absolute; left: 0; right: -2px; bottom: -7px; height: 3px; background: var(--bone);"></span>
+            <span style="position: absolute; left: 30%; right: -2px; bottom: -14px; height: 1.5px; background: var(--bone); opacity: 0.5;"></span>
+          </span>
+          <span class="lvp" style="font-size: 22px;">LVP</span>
+        </div>
+        <div class="mono" style="font-size: 15px; letter-spacing: 0.16em; color: rgba(244,240,232,0.7); text-transform: uppercase;">
+          Contractor pricing · 2026
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom: 32px;">SKU SPC9003 · Coastal Grey</div>
+        <h1 class="serif" style="font-size: 168px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.92; margin: 0; max-width: 18ch; text-wrap: balance;">
+          Floors that outlast<br><em style="font-style: italic; font-weight: 300; color: var(--accent);">the chaos.</em>
+        </h1>
+        <p style="font-size: 28px; line-height: 1.45; max-width: 64ch; margin: 48px 0 0; color: rgba(244,240,232,0.85);">
+          A single-SKU waterproof SPC plank — pre-attached IXPE pad, 25-year residential warranty, palletized for contractors who reorder by the truckload.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid rgba(244,240,232,0.18); padding-top: 36px;">
+        <div>
+          <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--bone);">$1.97</div>
+          <div class="mono" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,240,232,0.6); margin-top: 12px;">PER SQ FT · VOLUME</div>
+        </div>
+        <div>
+          <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--bone);">4.0 mm</div>
+          <div class="mono" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,240,232,0.6); margin-top: 12px;">PLANK · INCL. 1MM IXPE</div>
+        </div>
+        <div>
+          <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--bone);">100%</div>
+          <div class="mono" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,240,232,0.6); margin-top: 12px;">WATERPROOF CORE</div>
+        </div>
+        <div>
+          <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--bone);">25 / 15</div>
+          <div class="mono" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,240,232,0.6); margin-top: 12px;">YR · RESI / COMMERCIAL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 2 — THE PRODUCT ───────────── -->
+  <section data-screen-label="02 Product" class="paper">
+    <div class="slide-chrome-top">
+      <span>02 / The product</span>
+      <span>CoreLVP — SPC9003</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 96px; height: 100%; align-items: center;">
+      <div class="wood-grey ph" style="aspect-ratio: 4/5; height: 800px;">
+        <span class="ph-label">Lifestyle · Coastal Grey installed · supplied by client</span>
+      </div>
+
+      <div>
+        <div class="eyebrow">One SKU · stocked deep</div>
+        <h2 class="serif" style="font-size: 128px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 0;">
+          Coastal Grey.
+        </h2>
+        <p style="font-size: 26px; line-height: 1.5; color: var(--ink-2); margin: 32px 0 0; max-width: 36ch;">
+          A photographic grey wood-look plank on a stone-plastic core, with pre-attached IXPE underlayment. Click-lock install over almost any subfloor.
+        </p>
+
+        <div style="margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px;">
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">PRICE</div>
+            <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">$1.97<span class="mono" style="font-size: 18px; color: var(--ink-3); margin-left: 4px;">/sf</span></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">PALLET</div>
+            <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">1,120<span class="mono" style="font-size: 18px; color: var(--ink-3); margin-left: 4px;">sf</span></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">PLANK SIZE</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin-top: 8px;">1220 × 180 mm</div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">LEAD TIME</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin-top: 8px;">Same week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 3 — SPECIFICATIONS ───────────── -->
+  <section data-screen-label="03 Specs">
+    <div class="slide-chrome-top">
+      <span>03 / Specifications</span>
+      <span>Built to spec</span>
+    </div>
+
+    <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 56px; max-width: 22ch;">
+      Everything your spec writer needs<em style="font-style: italic; color: var(--accent);"> in one page.</em>
+    </h2>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 96px;">
+      <div>
+        <div style="border-top: 1px solid var(--hairline);"></div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Thickness</div>
+          <div>4.0 mm total — 3.0 mm SPC + 1.0 mm IXPE</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Wear layer</div>
+          <div>0.3 mm UV-coated commercial grade</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Plank size</div>
+          <div>1220 × 180 mm · 4V micro-bevel</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Install</div>
+          <div>Angle-tap click-lock — floats over concrete, tile, plywood</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Class rating</div>
+          <div>AC4 · Class 33 commercial / 23 domestic</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Warranty</div>
+          <div>25-yr residential · 15-yr light commercial</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Emissions</div>
+          <div>E0 / Low-VOC formaldehyde — third-party report on request</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; border-bottom: 1px solid var(--hairline); font-size: 22px;">
+          <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase;">Coverage</div>
+          <div>20 planks per case · 2.6 m² · ≈28 sq ft</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="wood-grey ph" style="aspect-ratio: 3/4; height: 600px;">
+          <span class="ph-label">Plank macro · 1220 × 180 mm</span>
+        </div>
+        <div style="margin-top: 24px; padding: 24px; background: var(--bone-2); border-radius: 2px;">
+          <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">VOLUME BREAK</div>
+          <div style="font-size: 22px; margin-top: 12px; line-height: 1.5;">
+            At <strong>2,000 sq ft</strong> we lock pricing for the project and lot-match every pallet on the PO.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 4 — CROSS-SECTION ───────────── -->
+  <section data-screen-label="04 Cross-section" class="paper">
+    <div class="slide-chrome-top">
+      <span>04 / Cross-section</span>
+      <span>4.0 mm stack · 1:1</span>
+    </div>
+
+    <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 64px; max-width: 22ch;">
+      What's under your foot,<em style="font-style: italic; color: var(--accent);"> in five layers.</em>
+    </h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 96px; align-items: start;">
+      <div>
+        <div style="border-top: 1px solid var(--hairline);">
+          <div style="display: grid; grid-template-columns: 36px 1fr 32px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--hairline);">
+            <div style="width: 36px; height: 18px; background: #E8E2D6; border: 1px solid var(--hairline);"></div>
+            <div>
+              <div style="font-size: 22px; font-weight: 500;">UV coating</div>
+              <div style="font-size: 17px; color: var(--ink-3); margin-top: 2px;">Cured polyurethane top — scuff & stain barrier</div>
+            </div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.1em;">01</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 36px 1fr 32px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--hairline);">
+            <div style="width: 36px; height: 18px; background: #C9C4BA; border: 1px solid var(--hairline);"></div>
+            <div>
+              <div style="font-size: 22px; font-weight: 500;">Wear layer · 0.3 mm</div>
+              <div style="font-size: 17px; color: var(--ink-3); margin-top: 2px;">Transparent PVC film — AC4 abrasion class</div>
+            </div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.1em;">02</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 36px 1fr 32px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--hairline);">
+            <div style="width: 36px; height: 18px; background: #8E8B85; border: 1px solid var(--hairline);"></div>
+            <div>
+              <div style="font-size: 22px; font-weight: 500;">Print film</div>
+              <div style="font-size: 17px; color: var(--ink-3); margin-top: 2px;">Photographic woodgrain — Coastal Grey</div>
+            </div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.1em;">03</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 36px 1fr 32px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--hairline); background: var(--bone-2); margin: 0 -16px; padding-left: 16px; padding-right: 16px;">
+            <div style="width: 36px; height: 18px; background: #5C5A56; border: 1px solid var(--hairline);"></div>
+            <div>
+              <div style="font-size: 22px; font-weight: 600;">SPC rigid core · 3.0 mm</div>
+              <div style="font-size: 17px; color: var(--ink-3); margin-top: 2px;">Limestone + PVC composite — dimensionally stable, 100% waterproof</div>
+            </div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.1em;">04</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 36px 1fr 32px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--hairline);">
+            <div style="width: 36px; height: 18px; background: #A8A39A; border: 1px solid var(--hairline);"></div>
+            <div>
+              <div style="font-size: 22px; font-weight: 500;">IXPE pad · 1.0 mm</div>
+              <div style="font-size: 17px; color: var(--ink-3); margin-top: 2px;">Pre-attached acoustic underlayment — IIC 67</div>
+            </div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.1em;">05</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; flex-direction: column; border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; background: var(--paper); max-width: 480px;">
+          <div style="height: 32px; background: #E8E2D6; position: relative;">
+            <div class="mono" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; color: var(--ink-3);">UV COATING</div>
+          </div>
+          <div style="height: 72px; background: #C9C4BA; position: relative;">
+            <div class="mono" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; color: var(--ink-3);">WEAR LAYER</div>
+          </div>
+          <div style="height: 56px; background: #8E8B85; position: relative;">
+            <div class="mono" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; color: var(--bone);">PRINT FILM</div>
+          </div>
+          <div style="height: 288px; background: #5C5A56; position: relative; box-shadow: inset 0 0 0 3px var(--ink);">
+            <div class="mono" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; color: var(--bone);">SPC CORE</div>
+          </div>
+          <div style="height: 112px; background: #A8A39A; position: relative;">
+            <div class="mono" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; color: var(--ink-2);">IXPE PAD</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; max-width: 480px; margin-top: 20px;">
+          <span class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em;">TOTAL · 4.0 MM</span>
+          <span class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.1em;">SCALE 24:1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 5 — WHY SPC ───────────── -->
+  <section data-screen-label="05 Why SPC">
+    <div class="slide-chrome-top">
+      <span>05 / Why this works</span>
+      <span>Six reasons</span>
+    </div>
+
+    <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 64px; max-width: 18ch;">
+      Six reasons the spec sheet<em style="font-style: italic; color: var(--accent);"> reads short.</em>
+    </h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hairline);">
+      <div style="padding: 36px 36px 36px 0; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">●</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">100% waterproof</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">Stone-plastic core absorbs nothing. Mop, hose, leave it standing — the seams shrug it off.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">01</div>
+      </div>
+      <div style="padding: 36px; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">◆</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">Commercial-grade wear</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">0.3 mm UV-coated wear layer rated AC4 / Class 33 — built for retail, hospitality and rentals.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">02</div>
+      </div>
+      <div style="padding: 36px 0 36px 36px; border-bottom: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">▣</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">Click-lock, float, done</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">Angle-tap install over concrete, tile, plywood or old vinyl. No glue, no nails, no waste.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">03</div>
+      </div>
+      <div style="padding: 36px 36px 36px 0; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">✦</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">Pet & high-traffic proof</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">Scratch-resistant top film tested against dog nails, dropped pans, rolling chairs.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">04</div>
+      </div>
+      <div style="padding: 36px; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">≋</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">Quiet underfoot</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">Pre-attached 1 mm IXPE acoustic pad dampens footfall — no separate underlay to spec.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">05</div>
+      </div>
+      <div style="padding: 36px 0 36px 36px; border-bottom: 1px solid var(--hairline);">
+        <div style="font-size: 32px;">❋</div>
+        <h3 class="serif" style="font-size: 32px; font-weight: 500; letter-spacing: -0.01em; margin: 24px 0 12px; line-height: 1.1;">E0 low-emission</h3>
+        <p style="font-size: 19px; color: var(--ink-2); margin: 0; line-height: 1.5;">Formaldehyde class E0 with third-party report on request. Safe for kids, pets, sealed rentals.</p>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 28px; letter-spacing: 0.14em;">06</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 6 — VS. ALTERNATIVES ───────────── -->
+  <section data-screen-label="06 Comparison" class="paper">
+    <div class="slide-chrome-top">
+      <span>06 / Vs. the alternatives</span>
+      <span>Bid-sheet comparison</span>
+    </div>
+
+    <h2 class="serif" style="font-size: 88px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 56px; max-width: 24ch;">
+      How CoreLVP stacks<em style="font-style: italic; color: var(--accent);"> against everything else</em> on the bid sheet.
+    </h2>
+
+    <div class="spec-row head">
+      <div>Specification</div>
+      <div style="color: var(--ink); font-weight: 600;">CoreLVP SPC</div>
+      <div>Engineered hardwood</div>
+      <div>Laminate</div>
+      <div>Porcelain tile</div>
+    </div>
+    <div class="spec-row highlight">
+      <div style="font-weight: 500;">Price / sq ft</div>
+      <div style="font-weight: 600;">$1.97</div>
+      <div style="color: var(--ink-3);">$5–12</div>
+      <div style="color: var(--ink-3);">$2–4</div>
+      <div style="color: var(--ink-3);">$3–8</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">Waterproof</div>
+      <div style="font-weight: 600;">✓ full</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+      <div>✓ full</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">DIY install</div>
+      <div style="font-weight: 600;">✓ click-lock</div>
+      <div style="color: var(--ink-3);">✕ pro only</div>
+      <div>✓ yes</div>
+      <div style="color: var(--ink-3);">✕ pro only</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">Warranty</div>
+      <div style="font-weight: 600;">25 / 15 yr</div>
+      <div style="color: var(--ink-3);">25 yr</div>
+      <div style="color: var(--ink-3);">15 yr</div>
+      <div style="color: var(--ink-3);">lifetime</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">Underfoot comfort</div>
+      <div style="font-weight: 600;">soft (IXPE)</div>
+      <div style="color: var(--ink-3);">firm</div>
+      <div style="color: var(--ink-3);">firm</div>
+      <div style="color: var(--ink-3);">cold / hard</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">Pet & spill friendly</div>
+      <div style="font-weight: 600;">✓ yes</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+      <div style="color: var(--ink-3);">limited</div>
+      <div>✓ yes</div>
+    </div>
+    <div class="spec-row">
+      <div style="font-weight: 500;">Cuts with utility knife</div>
+      <div style="font-weight: 600;">✓ yes</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+      <div style="color: var(--ink-3);">✕ no</div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 7 — INSTALLED ───────────── -->
+  <section data-screen-label="07 Installed">
+    <div class="slide-chrome-top">
+      <span>07 / Installed</span>
+      <span>One floor · every room</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 48px;">
+      <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0;">
+        One floor.<br><em style="font-style: italic; color: var(--accent);">Every room.</em>
+      </h2>
+      <p style="font-size: 22px; color: var(--ink-2); max-width: 42ch; margin: 0; line-height: 1.55;">
+        Drawn from real installs — residential, commercial, and the mixed-use jobs where a single SKU across the whole project keeps reorders simple.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 200px 200px; gap: 16px;">
+      <div class="wood-grey ph" style="grid-column: span 3; grid-row: span 2;">
+        <span class="ph-label">Modern living room · 420 sq ft</span>
+      </div>
+      <div class="wood-grey ph" style="grid-column: span 2; grid-row: span 1;">
+        <span class="ph-label">Open kitchen</span>
+      </div>
+      <div class="wood-grey ph" style="grid-column: span 1; grid-row: span 2;">
+        <span class="ph-label">Primary bath</span>
+      </div>
+      <div class="wood-grey ph" style="grid-column: span 1;">
+        <span class="ph-label">Basement</span>
+      </div>
+      <div class="wood-grey ph" style="grid-column: span 1;">
+        <span class="ph-label">Loft</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 16px;">
+      <div style="grid-column: span 2;" class="mono" >
+        <span style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Co-working · 4,200 sq ft</span>
+      </div>
+      <div style="grid-column: span 2;" class="mono">
+        <span style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Retail showroom · high traffic</span>
+      </div>
+      <div style="grid-column: span 2;" class="mono">
+        <span style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Mudroom · over slab</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 8 — FIELD NOTES ───────────── -->
+  <section data-screen-label="08 Field notes" class="paper">
+    <div class="slide-chrome-top">
+      <span>08 / Field notes</span>
+      <span>From the crews</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: end; margin-bottom: 56px;">
+      <h2 class="serif" style="font-size: 88px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0;">
+        <em style="font-style: italic;">From the crews</em><br>putting it down.
+      </h2>
+      <div style="text-align: right;">
+        <div class="serif" style="font-size: 88px; font-weight: 400; letter-spacing: -0.02em; line-height: 1;">4.8</div>
+        <div class="mono" style="font-size: 13px; color: var(--ink-3); margin-top: 8px; letter-spacing: 0.12em;">2,400+ VERIFIED INSTALLS</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+      <div style="border: 1px solid var(--hairline); padding: 36px; background: var(--bone); display: flex; flex-direction: column; gap: 24px;">
+        <div style="color: var(--accent); font-size: 18px; letter-spacing: 2px;">★★★★★</div>
+        <p class="serif" style="font-size: 26px; line-height: 1.4; margin: 0; font-weight: 400;">
+          "Floated 2,400 sq ft over old VCT in a rental conversion. Three crew, two days. Zero seam call-backs at walkthrough."
+        </p>
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: baseline;">
+          <div>
+            <div style="font-size: 16px; font-weight: 600;">Marco Reyes</div>
+            <div class="mono" style="font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em; margin-top: 4px; text-transform: uppercase;">GC · Austin TX</div>
+          </div>
+          <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em;">2,400 sqft</div>
+        </div>
+      </div>
+
+      <div style="border: 1px solid var(--hairline); padding: 36px; background: var(--bone-2); display: flex; flex-direction: column; gap: 24px;">
+        <div style="color: var(--accent); font-size: 18px; letter-spacing: 2px;">★★★★★</div>
+        <p class="serif" style="font-size: 26px; line-height: 1.4; margin: 0; font-weight: 400;">
+          "Same SKU, 14 units, three turnovers in a year. We can patch a damaged plank without re-ordering a dye lot. That earns its keep."
+        </p>
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: baseline;">
+          <div>
+            <div style="font-size: 16px; font-weight: 600;">Property Mgmt Ltd.</div>
+            <div class="mono" style="font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em; margin-top: 4px; text-transform: uppercase;">Operator · 14-unit walkup</div>
+          </div>
+          <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em;">6,300 sqft</div>
+        </div>
+      </div>
+
+      <div style="border: 1px solid var(--hairline); padding: 36px; background: var(--bone); display: flex; flex-direction: column; gap: 24px;">
+        <div style="color: var(--accent); font-size: 18px; letter-spacing: 2px;">★★★★★</div>
+        <p class="serif" style="font-size: 26px; line-height: 1.4; margin: 0; font-weight: 400;">
+          "Quote was honest, pallet showed up palletized correctly, lot-matched. That's 90% of the job for me. 0.3 mil wear is plenty for resi turns."
+        </p>
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: baseline;">
+          <div>
+            <div style="font-size: 16px; font-weight: 600;">Sam Okafor</div>
+            <div class="mono" style="font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em; margin-top: 4px; text-transform: uppercase;">GC · Atlanta GA</div>
+          </div>
+          <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em;">3,800 sqft</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 9 — THE MATH ───────────── -->
+  <section data-screen-label="09 The math">
+    <div class="slide-chrome-top">
+      <span>09 / The math</span>
+      <span>One pallet · one quote</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; height: calc(100% - 96px); align-items: center;">
+      <div>
+        <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0;">
+          Two numbers.<br><em style="font-style: italic; color: var(--accent);">One pallet.</em>
+        </h2>
+        <p style="font-size: 22px; color: var(--ink-2); margin-top: 32px; max-width: 42ch; line-height: 1.55;">
+          Type the rough room footprint. We add 10% waste, round up to full cases, and quote freight. PO confirmation within one business day.
+        </p>
+
+        <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--hairline);">
+          <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.14em; text-transform: uppercase;">VOLUME BREAKS</div>
+          <div style="margin-top: 16px; font-size: 19px; line-height: 1.7;">
+            • Pallet (1,120 sf) — list price<br>
+            • 5+ pallets — bid pricing on request<br>
+            • State / municipal spec — direct quote
+          </div>
+        </div>
+      </div>
+
+      <div style="border: 1px solid var(--hairline); padding: 56px; background: var(--paper);">
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 32px;">SAMPLE JOB · 20 × 16 ft</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline);">
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Length</div>
+            <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">20<span class="mono" style="font-size: 16px; color: var(--ink-3); margin-left: 4px;">ft</span></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Width</div>
+            <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">16<span class="mono" style="font-size: 16px; color: var(--ink-3); margin-left: 4px;">ft</span></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Waste</div>
+            <div class="serif" style="font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">10<span class="mono" style="font-size: 16px; color: var(--ink-3); margin-left: 4px;">%</span></div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--hairline);">
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Area</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; margin-top: 8px;">320 sf</div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">With waste</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; margin-top: 8px;">352 sf</div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Cases</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; margin-top: 8px;">13 × 28 sf</div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;">Pallets</div>
+            <div class="serif" style="font-size: 36px; font-weight: 400; margin-top: 8px;">1</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 32px;">
+          <div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em;">MATERIAL @ $1.97 / sf</div>
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em; margin-top: 4px;">SHIPPING · $285 (under $2,500 threshold)</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="mono" style="font-size: 13px; color: var(--ink-3); letter-spacing: 0.12em;">ESTIMATED TOTAL</div>
+            <div class="serif" style="font-size: 72px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin-top: 8px;">$978<span style="font-size: 32px;">.44</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 10 — FAQ ───────────── -->
+  <section data-screen-label="10 Questions" class="paper">
+    <div class="slide-chrome-top">
+      <span>10 / Questions</span>
+      <span>For the spec writer</span>
+    </div>
+
+    <h2 class="serif" style="font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 24px 0 64px; max-width: 24ch;">
+      The answers your<em style="font-style: italic; color: var(--accent);"> spec writer needs.</em>
+    </h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; row-gap: 40px;">
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">01</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">Install over existing tile or vinyl?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">Yes — as long as the substrate is flat, clean, and height variance is under 2.5 mm per metre. The 4 mm stack floats over old VCT, ceramic, plywood and most existing LVT.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">02</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">Radiant-heat compatible?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">Yes, up to 27 °C (80 °F) surface temperature. Ramp the system slowly on first use; the SPC core is dimensionally stable but extreme heating stresses the click joints.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">03</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">Returns on volume orders?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">15% over-order is industry standard — we quote that into the pallet. Unopened cases return within 30 days for a 10% restock. All shipments are lot-matched per PO.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">04</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">Lead time on a pallet?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">Stocked goods ship same-week from the US warehouse. Volume orders (5+ pallets) typically lead 3–5 business days. Drop-ship to job site available with notice.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">05</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">Crew install — or hire it out?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">Angle-tap click-lock is faster than laminate; experienced trim crews are productive on the first plank. We send a one-page installer cheat sheet with every pallet.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 14px; color: var(--ink-3); letter-spacing: 0.14em;">06</div>
+        <div class="serif" style="font-size: 30px; font-weight: 500; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.15;">0.3 mm wear — enough for commercial?</div>
+        <p style="font-size: 19px; color: var(--ink-2); margin-top: 12px; line-height: 1.55;">Rated AC4 / Class 33 — covers light commercial: offices, boutique retail, hospitality lobbies. For heavy industrial we'd spec a thicker wear layer; ask and we'll point you at it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SLIDE 11 — CTA ───────────── -->
+  <section data-screen-label="11 Order" class="dark" style="padding: 0;">
+    <div class="title-bg-photo wood-grey" style="opacity: 0.5;"></div>
+    <div class="title-overlay" style="background: linear-gradient(180deg, rgba(20,18,16,0.7) 0%, rgba(20,18,16,0.95) 100%);"></div>
+
+    <div style="position: relative; width: 100%; height: 100%; padding: 96px 120px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="slide-chrome-top" style="position: static; left: auto; right: auto; padding: 0;">
+        <span>11 / Quote a job</span>
+        <span>Same-week shipping</span>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom: 32px;">Ready when you are</div>
+        <h2 class="serif" style="font-size: 168px; font-weight: 300; letter-spacing: -0.025em; line-height: 0.92; margin: 0; max-width: 14ch;">
+          Send a footprint.<br><em style="font-style: italic; color: var(--accent);">Get a quote tomorrow.</em>
+        </h2>
+        <p style="font-size: 28px; line-height: 1.5; max-width: 56ch; margin-top: 48px; color: rgba(244,240,232,0.85);">
+          Material lot-matched per PO. Freight quoted to the dock or job site. No catalog to thumb through — one floor, one price, one human reply.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px; padding-top: 48px; border-top: 1px solid rgba(244,240,232,0.18);">
+        <div>
+          <div class="mono" style="font-size: 14px; color: rgba(244,240,232,0.55); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;">VOLUME DESK</div>
+          <div style="font-size: 28px; font-weight: 500; color: var(--bone);">volume@corelvp.com</div>
+        </div>
+        <div>
+          <div class="mono" style="font-size: 14px; color: rgba(244,240,232,0.55); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;">SPEC SHEETS · TRADE</div>
+          <div style="font-size: 28px; font-weight: 500; color: var(--bone);">trade@corelvp.com</div>
+        </div>
+        <div>
+          <div class="mono" style="font-size: 14px; color: rgba(244,240,232,0.55); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;">CALL</div>
+          <div style="font-size: 28px; font-weight: 500; color: var(--bone); font-variant-numeric: tabular-nums;">(415) 555-0179</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>
